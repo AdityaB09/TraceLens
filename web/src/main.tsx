@@ -28,6 +28,6 @@ function EngineConnection({children}: {children: React.ReactNode}) {
  }
  return <><section aria-label="Analysis engine" style={{margin:'12px auto',maxWidth:1200,padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap',border:'1px solid #52685c',borderRadius:10,background:'#202a26',color:'#f1f5f3',fontFamily:'system-ui,sans-serif'}}>
  <span role="status" aria-live="polite"><strong>{state==='ready'?'Analysis engine connected':state==='connecting'?'Connecting to analysis engine…':state==='retry'?'Reconnect analysis engine':'Analysis engine'}</strong></span>
- {state!=='ready'&&<button type="button" disabled={state==='connecting'} onClick={connect} style={{border:0,borderRadius:7,padding:'8px 14px',background:'#a4c5af',color:'#17231d',fontWeight:600}}>{state==='connecting'?'Connecting…':state==='retry'?'Retry':'Start engine'}</button>}
+ <a href={(import.meta.env.VITE_API_BASE || 'https://tracelens-api.onrender.com').replace(/\/+$/, '') + '/health'} target="_blank" rel="noopener noreferrer" style={{color:'#a4c5af',textDecoration:'underline'}}>Open backend ↗</a>{state!=='ready'&&<button type="button" disabled={state==='connecting'} onClick={connect} style={{border:0,borderRadius:7,padding:'8px 14px',background:'#a4c5af',color:'#17231d',fontWeight:600}}>{state==='connecting'?'Connecting…':state==='retry'?'Retry':'Start backend'}</button>}
  </section><React.Fragment key={version}>{children}</React.Fragment></>;
 }
